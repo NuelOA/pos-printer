@@ -25,7 +25,7 @@
   },
   "build": {
     "appId": "com.digicollect.printserver",
-    "productName": "DigiCollect Print Server",
+    "productName": "Kwikbi Print Server",
     "directories": {
       "output": "dist"
     },

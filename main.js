@@ -51,7 +51,7 @@ function createServer() {
       return res.status(400).json({ error: 'Request body is required' });
     }
     
-    const { sale, storeName, soldBy, amountPaid, change, currency } = parsedBody;
+    const { sale, storeName, soldBy, amountPaid, change, currency, address, phone, logoUrl } = parsedBody;
     
     if (!sale) {
       return res.status(400).json({ error: 'Sale data is required' });
@@ -67,7 +67,7 @@ function createServer() {
           return res.status(500).json({ error: 'Printer connection failed', details: error.message });
         }
 
-        const receiptText = generateReceipt(sale, storeName, soldBy, amountPaid, change, currency);
+        const receiptText = generateReceipt(sale, storeName, soldBy, amountPaid, change, currency, address, phone);
         
         printer
           .align('ct')
@@ -76,7 +76,19 @@ function createServer() {
           .text(`${storeName}\n`)
           .style('normal')
           .size(0, 0)
-          .align('ct')
+          .align('ct');
+        
+        // Add address if provided
+        if (address) {
+          printer.text(`${address}\n`);
+        }
+        
+        // Add phone if provided
+        if (phone) {
+          printer.text(`Tel: ${phone}\n`);
+        }
+        
+        printer
           .text('Thank you for your purchase!\n')
           .align('lt')
           .text('================================\n')
@@ -92,7 +104,6 @@ function createServer() {
           .text(amountPaid > 0 ? `Change: ${currency} ${change.toFixed(2)}\n` : '')
           .text('================================\n')
           .text('Visit us again!\n')
-          .text('Powered by DigiCollect Store\n')
           .cut()
           .close();
 
@@ -114,11 +125,22 @@ function createServer() {
     return itemsText;
   }
 
-  function generateReceipt(sale, storeName = 'My Store', soldBy = 'Cashier', amountPaid = 0, change = 0, currency = 'GHS') {
+  function generateReceipt(sale, storeName = 'My Store', soldBy = 'Cashier', amountPaid = 0, change = 0, currency = 'GHS', address = '', phone = '') {
     const formatCurrency = (amount) => `${currency} ${amount.toFixed(2)}`;
     
     let receipt = '';
     receipt += `${storeName}\n`;
+    
+    // Add address if provided
+    if (address) {
+      receipt += `${address}\n`;
+    }
+    
+    // Add phone if provided
+    if (phone) {
+      receipt += `Tel: ${phone}\n`;
+    }
+    
     receipt += '================================\n';
     receipt += `Receipt #: ${sale.sale_id}\n`;
     receipt += `Date: ${new Date(sale.created_at).toLocaleString()}\n`;
@@ -145,7 +167,6 @@ function createServer() {
     
     receipt += '================================\n';
     receipt += 'Visit us again!\n';
-    receipt += 'Powered by DigiCollect Store\n';
     
     return receipt;
   }
