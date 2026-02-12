@@ -1,30 +1,36 @@
 {
-  "name": "testprint",
-  "version": "1.0.0",
+  "name": "kwikbi-print-server",
+  "version": "2.0.0",
   "main": "main.js",
   "scripts": {
-    "electron": "electron .",
+    "start": "electron .",
+    "dev": "electron . --dev",
     "build": "electron-builder",
     "dist": "electron-builder --publish=never",
     "build:mac": "electron-builder --mac",
     "build:win": "electron-builder --win",
-    "build:all": "electron-builder --mac --win"
+    "build:linux": "electron-builder --linux",
+    "build:all": "electron-builder --mac --win --linux"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "keywords": ["pos", "thermal-printer", "receipt", "escpos"],
+  "author": {
+    "name": "Kwikbi",
+    "email": "support@kwikbi.app"
+  },
+  "license": "MIT",
+  "description": "Local thermal printer server for Kwikbi POS system",
   "dependencies": {
     "escpos": "^2.5.2",
-    "escpos-usb": "^3.0.0-alpha.2",
-    "express": "^5.2.1"
+    "escpos-usb": "^3.0.0-alpha.4",
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
   },
   "devDependencies": {
-    "electron": "^39.2.7",
-    "electron-builder": "^26.0.12"
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.digicollect.printserver",
+    "appId": "com.kwikbi.printserver",
     "productName": "Kwikbi Print Server",
     "directories": {
       "output": "dist"
@@ -32,17 +38,27 @@
     "files": [
       "main.js",
       "index.html",
+      "preload.js",
+      "renderer.js",
+      "styles.css",
       "node_modules/**/*"
     ],
     "mac": {
-      "target": "dmg",
-      "category": "public.app-category.utilities"
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.utilities",
+      "icon": "icon.icns"
     },
     "win": {
-      "target": "nsis"
+      "target": ["nsis", "portable"],
+      "icon": "icon.ico"
     },
     "linux": {
-      "target": "AppImage"
+      "target": ["AppImage", "deb"],
+      "category": "Utility"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     }
   }
 }

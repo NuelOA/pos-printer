@@ -1,30 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kwikbi Print Server</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px;
-            background: #f5f5f5;
-        }
-        .status {
-            background: #4CAF50;
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h2>Kwikbi Print Server</h2>
-    <div class="status">
-        <h3>✓ Server Running</h3>
-        <p>Print server is active on port 3000</p>
-        <p>Ready to receive print requests from your web app</p>
+    <div class="container">
+        <div class="header">
+            <h1>🖨️ Kwikbi Print Server</h1>
+            <p>Local Thermal Printer Service</p>
+        </div>
+        
+        <div class="content">
+            <div class="server-info">
+                <p><strong>Server Status:</strong> Running ✓</p>
+                <p><strong>Port:</strong> <code>3000</code></p>
+                <p><strong>Endpoint:</strong> <code>http://localhost:3000/print</code></p>
+            </div>
+            
+            <div class="status-card">
+                <div class="status-row">
+                    <span class="status-label">Printer Status:</span>
+                    <span id="printer-status" class="status-value status-disconnected">Checking...</span>
+                </div>
+                <div class="status-row">
+                    <span class="status-label">Total Prints:</span>
+                    <span id="print-count" class="status-value">0</span>
+                </div>
+            </div>
+            
+            <div id="error-container" class="error-container">
+                <p><strong>Last Error:</strong></p>
+                <p id="last-error"></p>
+            </div>
+            
+            <button id="test-print-btn" class="button">Test Print</button>
+            
+            <div class="instructions">
+                <h3>📋 Quick Setup:</h3>
+                <ul>
+                    <li>Connect your thermal printer via USB</li>
+                    <li>Click "Test Print" to verify connection</li>
+                    <li>Configure your POS app to use: <code>http://localhost:3000</code></li>
+                    <li>You can minimize this window - server stays active</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Kwikbi Print Server v2.0 | Keep this app running to print receipts</p>
+        </div>
     </div>
-    <p><small>You can minimize this window - the server will keep running</small></p>
+    
+    <div id="notification" class="notification"></div>
+    
+    <script src="renderer.js"></script>
 </body>
 </html>
